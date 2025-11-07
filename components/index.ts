@@ -177,6 +177,7 @@ export { default as Upload } from './upload';
 export type { UploadFile, UploadProps, DraggerProps } from './upload';
 export { default as version } from './version';
 export { default as Watermark } from './watermark';
+export { default as PermissionThemeConfig, PermissionConfigPanel, ThemeCustomizationPanel } from './permission-theme';
 export type { WatermarkProps } from './watermark';
 
 // TODO: Remove in v6
