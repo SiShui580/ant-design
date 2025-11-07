@@ -1,4 +1,5 @@
 export type { Breakpoint } from './_util/responsiveObserver';
+export { AIComponentRecommend, CodeGenerator } from './ai';
 export type { GetProps, GetRef, GetProp } from './_util/type';
 export { default as Affix } from './affix';
 export type { AffixProps, AffixRef } from './affix';
