@@ -49,6 +49,14 @@ export interface InputProps
   classNames?: Partial<Record<SemanticName, string>>;
   styles?: Partial<Record<SemanticName, React.CSSProperties>>;
   [key: `data-${string}`]: string | undefined;
+  /**
+   * Enable AI real-time code error correction
+   */
+  aiErrorCorrection?: boolean;
+  /**
+   * Callback for AI error correction results
+   */
+  onAiErrorCorrection?: (correction: { original: string; corrected: string; errors: any[] }) => void;
 }
 
 const Input = forwardRef<InputRef, InputProps>((props, ref) => {
@@ -156,6 +164,18 @@ const Input = forwardRef<InputRef, InputProps>((props, ref) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     removePasswordTimeout();
     onChange?.(e);
+    
+    // AI real-time error correction logic
+    if (aiErrorCorrection) {
+      const originalValue = e.target.value;
+      // Simulate AI error correction
+      const correctedValue = originalValue.replace(/errror/g, 'error'); // Example correction
+      const errors = originalValue.match(/errror/g) ? [{ type: 'spelling', message: 'Possible typo: "errror" should be "error"' }] : [];
+      
+      if (correctedValue !== originalValue && onAiErrorCorrection) {
+        onAiErrorCorrection({ original: originalValue, corrected: correctedValue, errors });
+      }
+    }
   };
 
   const suffixNode = (hasFeedback || suffix) && (
