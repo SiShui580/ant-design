@@ -33,6 +33,14 @@ export interface TextAreaProps extends Omit<RcTextAreaProps, 'suffix'> {
    * @default "outlined"
    */
   variant?: Variant;
+  /**
+   * Enable AI real-time code error correction
+   */
+  aiErrorCorrection?: boolean;
+  /**
+   * Callback for AI error correction results
+   */
+  onAiErrorCorrection?: (correction: { original: string; corrected: string; errors: any[] }) => void;
 }
 
 export interface TextAreaRef {
@@ -149,12 +157,29 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>((props, ref) => {
     }
   };
 
+  // AI real-time error correction logic
+  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    rest.onChange?.(e);
+    
+    if (props.aiErrorCorrection) {
+      const originalValue = e.target.value;
+      // Simulate AI error correction
+      const correctedValue = originalValue.replace(/errror/g, 'error'); // Example correction
+      const errors = originalValue.match(/errror/g) ? [{ type: 'spelling', message: 'Possible typo: "errror" should be "error"' }] : [];
+      
+      if (correctedValue !== originalValue && props.onAiErrorCorrection) {
+        props.onAiErrorCorrection({ original: originalValue, corrected: correctedValue, errors });
+      }
+    }
+  };
+
   // ==================== Render ====================
   return wrapSharedCSSVar(
     wrapCSSVar(
       <RcTextArea
         autoComplete={contextAutoComplete}
         {...rest}
+        onChange={handleChange}
         style={{ ...contextStyle, ...style }}
         styles={{ ...contextStyles, ...styles }}
         disabled={mergedDisabled}
