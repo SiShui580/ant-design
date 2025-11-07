@@ -178,6 +178,10 @@ export type { UploadFile, UploadProps, DraggerProps } from './upload';
 export { default as version } from './version';
 export { default as Watermark } from './watermark';
 export type { WatermarkProps } from './watermark';
+export { default as SkillGraph } from './skill-graph';
+export type { SkillGraphProps } from './skill-graph';
+export { default as Milestone } from './milestone';
+export type { MilestoneProps } from './milestone';
 
 // TODO: Remove in v6
 /* eslint-disable-next-line perfectionist/sort-exports */
